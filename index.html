@@ -448,6 +448,22 @@ function showPhotos(photos){
  renderTiles(photos,$('photos'));
 }
 function renderTiles(photos,container){
+ const progress=document.createElement('progress');
+ progress.max=photos.length;
+ progress.value=0;
+ progress.style.cssText='width:100%;accent-color:currentColor;transition:opacity .3s';
+ const label=document.createElement('div');
+ label.setAttribute('role','status');
+ function updateProgress(){
+  label.textContent=Math.floor(progress.value*100/photos.length)+'% loaded · '+progress.value+' of '+photos.length+' photos';
+  progress.setAttribute('aria-label',label.textContent);
+ }
+ updateProgress();
+ $('photos').before(label,progress);
+ const gallery=$('photos');
+ gallery.parentElement.querySelectorAll('.photo-progress').forEach(el=>el.remove());
+ label.className=progress.className='photo-progress';
+ gallery.before(label,progress);
  const grid=document.createDocumentFragment();
  photos.forEach((src,i)=>{
   const card=document.createElement('article');
@@ -460,9 +476,19 @@ function renderTiles(photos,container){
   const tile=card.querySelector('.tile'), img=tile.firstElementChild;
   const link=card.querySelector('a'), failure=card.querySelector('.failure');
   link.href=src+'?save=true';
-  img.loading=i<4?'eager':'lazy';
+  img.loading='eager';
+  img.fetchPriority=i<2?'high':i<6?'auto':'low';
+  let counted=false;
   img.decoding='async';
-  img.onload=()=>{card.className='ready';tile.disabled=false};
+  img.onload=()=>{
+   card.className='ready';
+   tile.disabled=false;
+   if(!counted){
+    counted=true;
+    progress.value++;
+    updateProgress();
+   }
+  };
   img.onerror=()=>{card.className='failed';failure.hidden=false};
   failure.querySelector('button').onclick=()=>{
    failure.hidden=true;
