@@ -1,0 +1,5 @@
+.vercel
+.env*
+private.json
+*.log
+Wedding-QR.png
