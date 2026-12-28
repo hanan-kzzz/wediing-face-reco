@@ -8,15 +8,32 @@
 <link rel="stylesheet" href="css/fonts.css">
 <style>
 *{box-sizing:border-box}
+:root{--accent:#780269;--deep:#5a0050;--paper:#fff9fd;--tint:#f5e5f0;--scene:none}
+[data-theme="muslim"]{--scene:url("assets/invite/splash-bg.png")}
+[data-theme="hindu"]{--scene:url("assets/invite/hindu.png");--accent:#9f261b;--deep:#551208;--tint:#ffe7ce;--paper:#fffbf5}
+[data-theme="christian"]{--scene:url("assets/invite/christian.png");--accent:#204f88;--deep:#0d2546;--tint:#e2effe;--paper:#f7faff}
+html:not([data-theme]) #art{visibility:hidden}
+.emblem,.blessing{display:none}
+[data-theme="muslim"] .blessing{display:block}
+[data-theme="hindu"] .ganesha,[data-theme="christian"] .cross{display:block;height:64px;color:#ffde89;filter:drop-shadow(0 2px 5px #210f0580)}
+.ganesha{width:76px;margin-inline:auto;background:url("assets/invite/ganesha.png") center/contain no-repeat;transform:scale(1.18)}
+html:is([data-theme="hindu"],[data-theme="christian"]) #findLink{color:white;background:#0c071633;border-color:#ffefc699;text-shadow:0 1px 4px #000}
+#thumb{color:var(--accent)}
+html:is([data-theme="hindu"],[data-theme="christian"]) #ribbon{color:white;background:linear-gradient(120deg,#ffffff29,#ffffff0d),color-mix(in srgb,var(--deep) 38%,transparent);text-shadow:0 1px 4px #0006}
+html:is([data-theme="hindu"],[data-theme="christian"]) #find:has(#preview:not([hidden])) #ribbon{background:var(--accent)}
+html:is([data-theme="hindu"],[data-theme="christian"]) #back{background:#0003}
+html:is([data-theme="hindu"],[data-theme="christian"]) #art p{background:#0002;border-radius:14px;padding:4px 10px}
+html:is([data-theme="hindu"],[data-theme="christian"]) #art #couple{max-width:90vw}
+
 [hidden]{display:none!important}
-body{margin:0;background:#fff9fd;color:#5a0050;font:16px/1.55 Lato,Arial,sans-serif;text-align:center;min-height:100svh}
+body{margin:0;background:var(--paper);color:var(--deep);font:16px/1.55 Lato,Arial,sans-serif;text-align:center;min-height:100svh}
 @font-face{font-family:Astonia;src:url("assets/invite/Astonia.otf");font-display:swap}
 @font-face{font-family:Comforter;src:url("assets/invite/Comforter.ttf");font-display:swap}
 main{padding-bottom:40px}
-#art{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(32px,7svh,90px) 16px;position:relative;isolation:isolate;background:#bd7db6;color:white;text-align:center;overflow:hidden}
-#art:before,#art:after{position:absolute;content:"";inset:0;z-index:-1;background:url("assets/invite/splash-bg.png") center/cover no-repeat}
+#art{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(32px,7svh,90px) 16px;position:relative;isolation:isolate;background:var(--deep);color:white;text-align:center;overflow:hidden}
+#art:before,#art:after{position:absolute;content:"";inset:0;z-index:-1;background:var(--scene) center/cover no-repeat}
 #art:before{filter:blur(24px);transform:scale(1.12)}
-#art:after{background-image:linear-gradient(#710c5c0a,#4c003626),url("assets/invite/splash-bg.png");width:min(100%,max(500px,62svh));margin:auto;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#art:after{background-image:linear-gradient(#710c5c0a,#4c003626),var(--scene);width:min(100%,max(500px,62svh));margin:auto;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 @media(max-width:520px){#art:after{mask-image:none}}
 .blessing{width:104px;height:27px;object-fit:contain}
 .wordmark{width:min(224px,65vw);height:auto;aspect-ratio:224/116;margin:12px auto 22px}
@@ -31,7 +48,7 @@ main{padding-bottom:40px}
 #findLink.dragging span{transition:none}
 @media(prefers-reduced-motion:reduce){#findLink span{transition:none}}
 nav{display:flex;justify-content:center;gap:24px}
-nav a,nav a:hover{padding:0;background:transparent;color:#780269;font-size:15px}
+nav a,nav a:hover{padding:0;background:transparent;color:var(--accent);font-size:15px}
 #find,#results,#searching,#albums{width:min(100% - 32px,500px);margin:24px auto;text-align:left}
 #results,#searching{text-align:center}
 #covers{display:grid;gap:14px}
@@ -41,7 +58,7 @@ nav a,nav a:hover{padding:0;background:transparent;color:#780269;font-size:15px}
 .event summary img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:#eddee8}
 .event summary strong{font:22px Georgia,serif;display:block;overflow-wrap:anywhere}
 .event summary small{font-size:14px;color:#53647a}
-.event summary:after{content:'+';margin-left:auto;font-size:24px;color:#780269}
+.event summary:after{content:'+';margin-left:auto;font-size:24px;color:var(--accent)}
 .event[open] summary:after{content:'−'}
 .event .zip{display:flex;min-height:44px;margin:12px 0 0;border-radius:40px;font-size:15px}
 .eventGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -51,13 +68,13 @@ nav a,nav a:hover{padding:0;background:transparent;color:#780269;font-size:15px}
 h1,h2{font:normal clamp(40px,8vw,58px)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:13px 0 16px}
 em{color:#923d56}
 p{max-width:355px;margin:0 auto 24px;color:#475569;text-wrap:pretty}
-button,a{font:600 16px Lato,Arial,sans-serif;color:white;background:#780269;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;min-height:54px;border-radius:10px;cursor:pointer;text-decoration:none;padding:12px 24px}
-button:hover,a:hover{background:#5a0050}
+button,a{font:600 16px Lato,Arial,sans-serif;color:white;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;min-height:54px;border-radius:10px;cursor:pointer;text-decoration:none;padding:12px 24px}
+button:hover,a:hover{background:var(--deep)}
 button:focus-visible,a:focus-visible{outline:3px solid #be8052;outline-offset:4px}
 button:disabled{cursor:wait;opacity:.68}
-#action{width:min(100%,340px);box-shadow:0 5px 14px #78026920}
+#action{width:min(100%,340px);box-shadow:0 5px 14px #52004820}
 #action svg{width:21px}
-.text,.text:hover{background:transparent;color:#780269;text-decoration:underline;text-underline-offset:4px;font-size:15px;min-height:46px}
+.text,.text:hover{background:transparent;color:var(--accent);text-decoration:underline;text-underline-offset:4px;font-size:15px;min-height:46px}
 aside{max-width:340px;margin:22px auto 0;padding-top:16px;border-top:1px solid #e7d7cf;font-size:13px;color:#526071}
 #message:not(:empty){margin:14px auto 0;color:#86283d;font-weight:500}
 #results{padding-top:30px}
@@ -65,12 +82,13 @@ aside{max-width:340px;margin:22px auto 0;padding-top:16px;border-top:1px solid #
 #results p{font-size:14px;margin-bottom:14px}
 .toolbar{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e7d7cf;padding:8px 0;gap:6px}
 #reset{font-size:14px;min-height:44px;padding:8px 14px}
-#clock{display:flex;align-items:center;gap:6px;color:#780269;font-size:14px;font-variant-numeric:tabular-nums}
+#clock{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:14px;font-variant-numeric:tabular-nums}
+#downloadAll{width:100%;min-height:46px;margin:0 0 16px;font-size:15px}
 #photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:680px){#photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 #photos article:only-child{grid-column:1/-1;width:min(100%,410px);margin:auto}
 article{position:relative;aspect-ratio:3/4;border-radius:15px;background:#ede1d9;overflow:hidden;box-shadow:0 3px 12px #50253410}
-.tile,.failure{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:inherit;background:transparent;color:#780269}
+.tile,.failure{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:inherit;background:transparent;color:var(--accent)}
 .tile:hover{background:transparent}
 .tile:focus-visible{outline-offset:-4px}
 .tile img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
@@ -78,7 +96,7 @@ article{position:relative;aspect-ratio:3/4;border-radius:15px;background:#ede1d9
 .ready .tile:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#210d1780)}
 .loading:before,#viewer.loading:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#eee2da 28%,#fcf6f0 48%,#eee2da 68%);background-size:240% 100%;animation:shine 1.6s infinite linear}
 @keyframes shine{from{background-position:140% 0}to{background-position:-60% 0}}
-article a{position:absolute;bottom:8px;right:8px;width:44px;min-height:44px;padding:0;background:#fff;color:#780269}
+article a{position:absolute;bottom:8px;right:8px;width:44px;min-height:44px;padding:0;background:#fff;color:var(--accent)}
 article a:hover{background:#f5dce2}
 .number{position:absolute;left:13px;bottom:19px;color:white;font-weight:600;font-size:14px;pointer-events:none;text-shadow:0 1px 4px #24111d}
 article:not(.ready) :is(a,.number){display:none}
@@ -88,19 +106,119 @@ article:not(.ready) :is(a,.number){display:none}
 #viewer img{width:100%;height:70svh;object-fit:contain;display:block;margin-bottom:10px}
 #viewer.loading:before{bottom:76px;pointer-events:none}
 #viewer a{min-height:46px}
-#searching{padding:40px 12px}
-#searching img{width:124px;height:124px;border-radius:50%;object-fit:cover}
-#searching{margin:10vh auto}
-#searching progress{accent-color:#780269;width:min(250px,80%)}
+html:has(dialog[open]),body:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+#viewer{overscroll-behavior:contain}
+#viewer img{touch-action:pan-y pinch-zoom}
+#viewer .photoNav{
+ position:absolute;top:calc(50% - 55px);width:46px;height:46px;min-height:0;
+ padding:0;border-radius:50%;background:#15121dbd;color:white;
+ font:32px/1 Arial,sans-serif;box-shadow:0 2px 10px #0002;
+}
+#viewer .photoNav:hover{background:var(--accent)}
+#prevPhoto{left:14px}
+#nextPhoto{right:14px}
+#photoPosition{display:block;margin:0 auto 8px;font-size:14px;font-variant-numeric:tabular-nums}
+#viewer.loading:before{bottom:96px}
+#viewer.loading img{visibility:hidden}
+#viewer #photoError{position:absolute;top:40%;left:20%;width:60%;text-align:center}
+
+body.galleryPage:has(#searching:not([hidden])){
+ background:radial-gradient(ellipse at 50% 33%,var(--tint),var(--paper) 65%);
+}
+#searching{
+ margin:0 auto;
+ min-height:100svh;
+ display:grid;
+ justify-items:center;
+ align-content:center;
+ padding:32px 12px;
+}
+#searching h2,#noMatch h2{
+ font:normal clamp(30px,8vw,40px)/1.12 Georgia,serif;
+ letter-spacing:-.035em;
+ margin:16px 0 10px;
+}
+#searchStatus,#noMatch p{font-size:15px;line-height:1.55;color:#47546b;margin:0 auto 22px;max-width:31ch}
+.searchArt{
+ position:relative;
+ width:142px;
+ height:156px;
+ margin:0 auto 32px;
+ isolation:isolate;
+}
+.searchArt:before,.searchArt:after,.searchArt svg{
+ position:absolute;
+ inset:6px 13px;
+ background:white;
+ border:6px solid white;
+ border-radius:15px;
+ box-shadow:0 9px 28px #30132920;
+}
+.searchArt:before,.searchArt:after{content:'';transform:rotate(-15deg);background:var(--tint);z-index:-1}
+.searchArt:after{transform:rotate(15deg);background:var(--paper)}
+.searchArt svg{width:116px;height:144px;color:var(--accent);background:linear-gradient(var(--paper),var(--tint))}
+.searchArt span{
+ position:absolute;
+ left:17px;
+ right:17px;
+ top:23px;
+ height:2px;
+ background:var(--accent);
+ box-shadow:0 0 10px var(--accent);
+ animation:scanPhoto 2s ease-in-out infinite alternate;
+}
+@keyframes scanPhoto{to{transform:translateY(108px)}}
+@media(prefers-reduced-motion:reduce){.searchArt span{animation:none}}
+#cancelSearch,#noMatch button{
+ border-radius:40px;
+ min-height:46px;
+ padding:10px 24px;
+ background:white;
+ border:1px solid var(--accent);
+ color:var(--accent);
+}
+#noMatch{padding:36px 24px 24px;text-align:center;background:linear-gradient(var(--paper),white 55%)}
+#noMatch::backdrop{background:#160d2480;backdrop-filter:blur(6px)}
+#noMatch .searchArt{transform:scale(.72);margin:-12px auto 0}
+#noMatch button{width:100%;margin-top:10px}
+#noMatch #newUpload{background:var(--accent);color:white}
+#noMatch #dismissMatch{position:absolute;right:12px;top:12px;width:44px;min-height:44px;padding:0;margin:0;font-size:25px;border:0;background:transparent}
 @media(prefers-reduced-motion:reduce){.loading:before,#viewer.loading:before{animation:none}.tile img{transition:none}}
 #action[aria-busy=true]:before{content:"";width:16px;height:16px;border:2px solid #fff6;border-top-color:white;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#action[aria-busy=true]:before{animation:none}}
 
-#camera{display:flex;margin:0 auto 12px;width:min(100%,340px);border:1px solid #780269;color:#780269;background:#fff}
+#camera{display:flex;margin:0 auto 12px;width:min(100%,340px);border:1px solid var(--accent);color:var(--accent);background:#fff}
 dialog{border:0;border-radius:22px;padding:18px;background:#fff;color:inherit;width:min(92vw,420px)}
 dialog::backdrop{background:#23121bd9}
-video{width:100%;max-height:54svh;object-fit:contain;background:#23121b;transform:scaleX(-1);border-radius:14px;display:block;margin:12px auto 16px}
+html:has(#viewfinder[open]){overflow:hidden}
+#viewfinder{width:min(94vw,430px);max-width:none;max-height:96dvh;padding:14px;background:var(--paper);text-align:center;box-shadow:0 20px 80px #0005}
+#viewfinder::backdrop{background:#100c18c9;backdrop-filter:blur(6px)}
+.selfie-head{display:flex;align-items:center;justify-content:space-between;padding:0 0 10px 8px;color:var(--deep);font:25px Georgia,serif}
+#cancel{width:44px;min-height:44px;padding:0;border-radius:50%;background:var(--tint);color:var(--deep)}
+.lens{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at center,#403743,#18151c);color:white;display:grid;place-items:center;width:min(100%,max(190px,96dvh - 216px));aspect-ratio:1;margin:auto}
+#live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);visibility:hidden}
+#viewfinder[data-state="live"] #live{visibility:visible}
+#viewfinder[data-state="live"] .lens:after{content:"";position:absolute;width:54%;height:73%;border-radius:50%;border:2px solid #fffe;box-shadow:0 0 0 500px #100b1859,inset 0 0 5px #0003}
+.lens-status{position:relative;max-width:270px;padding:14px;font:16px/1.45 Lato,Arial,sans-serif}
+[data-state="live"] .lens-status{display:none}
+[data-state="opening"] .lens-status:before{content:"";display:block;margin:0 auto 16px;width:32px;height:32px;border:3px solid #fff4;border-top-color:white;border-radius:50%;animation:lensSpin 1s linear infinite}
+@keyframes lensSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lens-status:before{animation:none!important}}
+#guide{display:block;margin:14px 0 10px;font:600 16px/1.3 Lato,Arial,sans-serif}
+.selfie-actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#pickSelfie{background:none;color:var(--accent);flex-direction:column;gap:4px;padding:6px;font-size:13px}
+#pickSelfie:hover,#cancel:hover{background:var(--tint);filter:brightness(.95)}
+#snap{width:68px;height:68px;border-radius:50%;padding:0;border:3px solid var(--accent);box-shadow:inset 0 0 0 4px var(--paper)}
+#snap:active{transform:scale(.95)}
+#snap:disabled{opacity:.4}
+#retryCamera{min-height:48px;padding:10px 20px;border-radius:32px}
+@media(max-height:440px) and (orientation:landscape){
+ #viewfinder[open]{width:min(96vw,640px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}
+ .lens{grid-row:1/4;width:min(100%,86dvh)}
+ .selfie-head{padding:0;font-size:20px}
+ #guide{margin:0}
+}
 body:not(.galleryPage) main{padding:0}
 body:not(.galleryPage) #welcome>*:not(#art),body:not(.galleryPage) #back{display:none}
 .galleryPage{background:#fff;color:#152135}
@@ -126,14 +244,14 @@ body:not(.galleryPage) #welcome>*:not(#art),body:not(.galleryPage) #back{display
 #find #hint{color:#49546a;font-size:15px;line-height:1.55;margin:0 0 24px}
 #find #action,#find #camera{display:flex;width:100%;border-radius:40px;min-height:50px;margin:0;box-shadow:none}
 #find #camera{margin-top:14px;background:transparent}
-#find #camera:hover{background:#f5e5f0}
+#find #camera:hover{background:var(--tint)}
 #find #camera:disabled{opacity:.6}
 #find #change{width:100%}
 #find aside{border:0;padding:0;margin:20px auto 0;font-size:13px;color:#566679;text-align:center}
 #preview{display:block}
 #message{text-align:center}
 #signoff{margin:32px auto 0;font-size:15px;color:#475971}
-#signature{display:block;font:italic 21px Georgia,serif;color:#780269;margin-top:6px}
+#signature{display:block;font:italic 21px Georgia,serif;color:var(--accent);margin-top:6px}
 .galleryPage #albums{margin-top:12px}
 .galleryPage #albums h2{font:normal 24px Georgia,serif}
 .galleryPage #results h2{font:normal 34px Georgia,serif}
@@ -153,6 +271,8 @@ if(new URLSearchParams(location.search).get('page')==='gallery'){
 <div id="welcome">
 <a id="back" href="./" aria-label="Back to invitation"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
 <div id="art">
+<span class="emblem ganesha" role="img" aria-label="Ganesha"></span>
+<svg class="emblem cross" viewBox="0 0 52 72" role="img" aria-label="Cross"><path fill="currentColor" d="M22 2h8v19h19v8H30v41h-8V29H3v-8h19z"/><path stroke="#fff3c6" stroke-width="1.4" d="M26 5v62M6 25h40"/></svg>
 <img class="blessing" src="assets/invite/bismillah.svg" alt="Bismillah ir-Rahman ir-Raheem">
 <img class="wordmark" src="assets/invite/malayalam-logo.svg" alt="Wedding invitation">
 <p>Thank you for celebrating with us.<br>Find your moments from our wedding.</p>
@@ -170,10 +290,18 @@ if(new URLSearchParams(location.search).get('page')==='gallery'){
 <button id="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span>Upload image</span></button>
 <button id="camera"><svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Take live selfie</span></button>
 <dialog id="viewfinder" aria-label="Live selfie camera">
-<strong id="guide">Opening camera…</strong>
+<div class="selfie-head">Take a selfie
+<button id="cancel" aria-label="Close camera" autofocus><svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="lens">
 <video id="live" muted playsinline autoplay></video>
-<button id="snap" disabled>Take photo</button>
-<button id="cancel" class="text">Cancel</button>
+<div class="lens-status" role="status" id="lensStatus"></div>
+</div>
+<strong id="guide" role="status">Opening camera…</strong>
+<div class="selfie-actions">
+<button id="pickSelfie"><svg width="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>Upload</button>
+<button id="snap" disabled aria-label="Take photo"><svg width="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="retryCamera" hidden>Try again</button>
+</div>
 </dialog>
 
 <div><button class="text" hidden id="change">Choose a different selfie</button></div>
@@ -185,14 +313,39 @@ if(new URLSearchParams(location.search).get('page')==='gallery'){
 <section id="albums" hidden><h2>Couple photos</h2><p>Open an event to save photos individually or download the whole album.</p><div id="covers"></div></section>
 <footer id="signoff">With love &amp; prayers<strong id="signature"></strong></footer>
 </div>
-<section id="searching" hidden role="status">
-<progress aria-label="Searching the gallery"></progress>
+<section id="searching" hidden aria-labelledby="searchTitle">
+<div class="searchArt" aria-hidden="true">
+ <svg viewBox="0 0 104 132" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+  <path d="M18 44V30h14m40 0h14v14M18 88v14h14m40 0h14V88"/>
+  <circle cx="52" cy="55" r="14"/>
+  <path d="M27 92a25 22 0 0 1 50 0"/>
+ </svg>
+<span></span></div>
 <div class="kicker">Wedding gallery</div>
-<h2>Finding your photos…</h2>
-<p>We’re comparing your selfie with the wedding photos. Keep this page open.</p>
+<h2 id="searchTitle" tabindex="-1">Finding your photos…</h2>
+<p id="searchStatus" role="status">Searching the gallery…</p>
+<button type="button" id="cancelSearch">Cancel search</button>
 </section>
+<dialog id="noMatch" aria-labelledby="matchTitle" aria-describedby="matchHint">
+<button type="button" id="dismissMatch" aria-label="Close">×</button>
+<div class="searchArt" aria-hidden="true">
+ <svg viewBox="0 0 104 132" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+  <path d="M18 44V30h14m40 0h14v14M18 88v14h14m40 0h14V88"/>
+  <circle cx="52" cy="55" r="14"/>
+  <path d="M27 92a25 22 0 0 1 50 0"/>
+ </svg>
+</div>
+<h2 id="matchTitle">No photos found yet</h2>
+<p id="matchHint">Try a well-lit selfie with just you in the frame. Look straight at the camera.</p>
+<button type="button" id="newUpload" autofocus>Choose another photo</button>
+<button type="button" id="newCamera">Take a new selfie</button>
+</dialog>
 <dialog id="viewer" aria-label="Full photo">
 <img id="full" alt="Full wedding photo">
+<button type="button" class="photoNav" id="prevPhoto" aria-label="Previous photo">‹</button>
+<button type="button" class="photoNav" id="nextPhoto" aria-label="Next photo">›</button>
+<span id="photoPosition" aria-live="polite"></span>
+<span id="photoError" hidden>Photo unavailable</span>
 <a id="save">Download</a><button class="text" id="closePhoto">Close</button>
 </dialog>
 <section id="results" hidden>
@@ -203,12 +356,16 @@ if(new URLSearchParams(location.search).get('page')==='gallery'){
 <span id="clock"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="remaining">15:00 left</span></span>
 <button id="reset">New search</button>
 </div>
+<a id="downloadAll" download="wedding-photos.zip">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+Download all photos (ZIP)
+</a>
 <div id="photos"></div>
 </section>
 </main>
 
 <script type="module">
-const host = 'approve-raid-advised-chain.trycloudflare.com';
+const host = 'prefers-grand-church-losing.trycloudflare.com';
 const secret = location.hash.slice(1);
 if (!/^[A-Za-z0-9_-]{24}$/.test(secret)) {
   document.body.replaceChildren('Open the full private invitation link or scan the guest QR code.');
@@ -257,7 +414,9 @@ slider.onpointerup=slider.onpointercancel=slider.onlostpointercapture=endSlide;
 slider.onclick=e=>{
  if(suppressClick&&e.detail){e.preventDefault();return}
 };
-fetch(api+'wedding-name').then(r=>r.json()).then(({name})=>{
+fetch(api+'wedding-name').then(r=>r.json()).then(({name,theme})=>{
+ document.documentElement.dataset.theme=['christian','hindu'].includes(theme)?theme:'muslim';
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--accent');
  if(!name)return;
  const heading=$('couple');
  const parts=name.split(/\s*&\s*/).filter(Boolean);
@@ -281,7 +440,7 @@ fetch(api+'wedding-name').then(r=>r.json()).then(({name})=>{
  fit();
  document.fonts.ready.then(fit);
  window.addEventListener('resize',fit);
-}).catch(()=>{});
+}).catch(()=>{document.documentElement.dataset.theme='neutral'});
 if(document.body.classList.contains('galleryPage')){
  $('contactLink').hidden=!local;
  fetch(api+'albums').then(r=>r.json()).then(albums=>{
@@ -330,6 +489,7 @@ function reset(){
  clearInterval(countdown);
  clearPreview();
  $('photos').replaceChildren();
+ $('downloadAll').removeAttribute('href');
  $('results').hidden=true;
  $('welcome').hidden=false;
  $('title').innerHTML=originalTitle;
@@ -349,46 +509,68 @@ file.onchange=async()=>{
 };
 const live=$('live'), finder=$('viewfinder'), snap=$('snap');
 let attempt=0;
-function stopCamera(){
+function releaseCamera(){
  attempt++;
  live.srcObject?.getTracks().forEach(track=>track.stop());
  live.srcObject=null;
  snap.disabled=true;
+}
+function stopCamera(){
+ releaseCamera();
  if(finder.open)finder.close();
 }
 $('cancel').onclick=stopCamera;
 finder.oncancel=stopCamera;
 window.addEventListener('pagehide',stopCamera);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
-$('camera').onclick=async()=>{
+$('pickSelfie').onclick=()=>{stopCamera();$('file').click()};
+function cameraError(reason){
+ releaseCamera();
+ finder.dataset.state='error';
+ $('lensStatus').textContent=reason;
+ $('guide').textContent='Try again or upload a selfie';
+ snap.hidden=true;
+ $('retryCamera').hidden=false;
+ $('retryCamera').focus();
+}
+$('retryCamera').onclick=$('camera').onclick=async()=>{
  const current=++attempt;
  message.textContent='';
- $('guide').textContent='Allow camera access to take a selfie';
- finder.showModal();
+ finder.dataset.state='opening';
+ snap.hidden=false;
+ $('retryCamera').hidden=true;
+ $('guide').textContent='Opening camera…';
+ $('lensStatus').textContent='Allow camera access if your browser asks.';
+ if(!finder.open)finder.showModal();
+ else $('cancel').focus();
+ if(!navigator.mediaDevices?.getUserMedia)return cameraError('Open the HTTPS link in a browser that supports camera access.');
  try{
   const stream=await navigator.mediaDevices.getUserMedia({
    video:{facingMode:{ideal:'user'},width:{ideal:1280},height:{ideal:960}},audio:false
   });
   if(current!==attempt){stream.getTracks().forEach(track=>track.stop());return}
   live.srcObject=stream;
+  stream.getVideoTracks()[0].onended=()=>{
+   if(current===attempt)cameraError('The camera disconnected.');
+  };
   await live.play();
   if(current!==attempt)return;
-  $('guide').textContent='Center your face in the frame';
+  finder.dataset.state='live';
+  $('guide').textContent='Center your face in the oval';
   snap.disabled=false;
  }catch(error){
   if(current!==attempt)return;
-  stopCamera();
-  message.textContent=error.name==='NotAllowedError'?
-   'Allow camera access in your browser settings or upload a selfie.':
-   'Camera unavailable. Open the HTTPS link in your browser or upload a selfie.';
+  cameraError(error.name==='NotAllowedError'?
+   'Allow camera access in your browser settings to take a selfie.':
+   error.name==='NotFoundError'?'No camera found.':'Camera unavailable. Close other apps using the camera.');
  }
 };
 snap.onclick=()=>{
  if(!live.videoWidth||!live.videoHeight)return;
  const frame=document.createElement('canvas');
- frame.width=live.videoWidth;
- frame.height=live.videoHeight;
- frame.getContext('2d').drawImage(live,0,0);
+ const size=Math.min(live.videoWidth,live.videoHeight);
+ frame.width=frame.height=size;
+ frame.getContext('2d').drawImage(live,(live.videoWidth-size)/2,(live.videoHeight-size)/2,size,size,0,0,size,size);
  stopCamera();
  busy(true,'Preparing preview…');
  frame.toBlob(blob=>{
@@ -431,8 +613,54 @@ async function prepare(image){
 };
 const viewer=$('viewer');
 $('closePhoto').onclick=()=>viewer.close();
-viewer.onclose=()=>{$('full').removeAttribute('src');$('save').removeAttribute('href')};
+let viewerPhotos=[], currentPhoto=0, swipeStart=null;
+function displayPhoto(index){
+ const count=viewerPhotos.length;
+ if(!count)return;
+ currentPhoto=(index+count)%count;
+ const src=viewerPhotos[currentPhoto];
+ const image=$('full');
+ viewer.className='loading';
+ $('photoError').hidden=true;
+ $('prevPhoto').hidden=$('nextPhoto').hidden=count===1;
+ $('photoPosition').textContent=(currentPhoto+1)+' / '+count;
+ $('save').href=src+'?save=true';
+ image.alt='Wedding photo '+(currentPhoto+1);
+ image.onload=()=>viewer.className='';
+ image.onerror=()=>{
+  viewer.className='';
+  $('photoError').hidden=false;
+ };
+ image.src=src;
+}
+$('prevPhoto').onclick=()=>displayPhoto(currentPhoto-1);
+$('nextPhoto').onclick=()=>displayPhoto(currentPhoto+1);
+viewer.onkeydown=event=>{
+ if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+  event.preventDefault();
+  displayPhoto(currentPhoto+(event.key==='ArrowRight'?1:-1));
+ }
+};
+viewer.ontouchstart=event=>{
+ swipeStart=event.touches.length===1?event.touches[0]:null;
+};
+viewer.ontouchcancel=()=>swipeStart=null;
+viewer.ontouchend=event=>{
+ if(!swipeStart)return;
+ const end=event.changedTouches[0];
+ const dx=end.clientX-swipeStart.clientX;
+ const dy=end.clientY-swipeStart.clientY;
+ swipeStart=null;
+ if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)displayPhoto(currentPhoto+(dx<0?1:-1));
+};
+viewer.onclose=()=>{
+ viewerPhotos=[];
+ swipeStart=null;
+ $('full').removeAttribute('src');
+ $('save').removeAttribute('href');
+};
 function showPhotos(photos){
+ $('downloadAll').href=new URL('all.zip',new URL(photos[0],location.href)).href;
  const expires=Date.now()+900000;
  $('remaining').textContent='15:00 left';
  countdown=setInterval(()=>{
@@ -448,22 +676,6 @@ function showPhotos(photos){
  renderTiles(photos,$('photos'));
 }
 function renderTiles(photos,container){
- const progress=document.createElement('progress');
- progress.max=photos.length;
- progress.value=0;
- progress.style.cssText='width:100%;accent-color:currentColor;transition:opacity .3s';
- const label=document.createElement('div');
- label.setAttribute('role','status');
- function updateProgress(){
-  label.textContent=Math.floor(progress.value*100/photos.length)+'% loaded · '+progress.value+' of '+photos.length+' photos';
-  progress.setAttribute('aria-label',label.textContent);
- }
- updateProgress();
- $('photos').before(label,progress);
- const gallery=$('photos');
- gallery.parentElement.querySelectorAll('.photo-progress').forEach(el=>el.remove());
- label.className=progress.className='photo-progress';
- gallery.before(label,progress);
  const grid=document.createDocumentFragment();
  photos.forEach((src,i)=>{
   const card=document.createElement('article');
@@ -476,47 +688,62 @@ function renderTiles(photos,container){
   const tile=card.querySelector('.tile'), img=tile.firstElementChild;
   const link=card.querySelector('a'), failure=card.querySelector('.failure');
   link.href=src+'?save=true';
-  img.loading='eager';
-  img.fetchPriority=i<2?'high':i<6?'auto':'low';
-  let counted=false;
+  img.loading=i<4?'eager':'lazy';
+  img.fetchPriority=i<2?'high':'auto';
   img.decoding='async';
-  img.onload=()=>{
-   card.className='ready';
-   tile.disabled=false;
-   if(!counted){
-    counted=true;
-    progress.value++;
-    updateProgress();
-   }
-  };
+  img.onload=()=>{card.className='ready';tile.disabled=false};
   img.onerror=()=>{card.className='failed';failure.hidden=false};
   failure.querySelector('button').onclick=()=>{
    failure.hidden=true;
    card.className='loading';
-   img.src=src+'?retry='+Date.now();
+   img.src=src+'?preview=true&retry='+Date.now();
   };
   tile.onclick=()=>{
-   viewer.className='loading';
-   $('full').onload=()=>viewer.className='';
-   $('full').onerror=()=>{if(viewer.open){viewer.close();tile.disabled=true;img.onerror()}};
-   $('full').src=img.src;
-   $('save').href=link.href;
+   viewerPhotos=photos;
+   displayPhoto(i);
    viewer.showModal();
   };
-  img.src=src;
+  img.src=src+"?preview=true";
   grid.append(card);
  });
  container.replaceChildren(grid);
 }
+const noMatch=$('noMatch');
+$('dismissMatch').onclick=()=>noMatch.close();
+$('newUpload').onclick=()=>{
+ noMatch.close();
+ file.value='';
+ file.click();
+};
+$('newCamera').onclick=()=>{
+ noMatch.close();
+ $('camera').click();
+};
 async function search(){
 
  $('welcome').hidden=true;
  $('searching').hidden=false;
+ $('searchTitle').focus({preventScroll:true});
  window.scrollTo(0,0);
  busy(true,'Finding your photos…');
  message.textContent='';
  const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),60000);
+ const started=Date.now();
+ const cancel=$('cancelSearch');
+ let cancelled=false;
+ cancel.onclick=()=>{
+  cancelled=true;
+  controller.abort();
+ };
+ function tick(){
+  const seconds=Math.floor((Date.now()-started)/1000);
+  const status=seconds<8?'Comparing your selfie with the gallery…':
+   seconds<25?'Still searching. Keep this page open.':'Taking longer than usual. You can retry soon.';
+  if($('searchStatus').textContent!==status)$('searchStatus').textContent=status;
+  if(seconds>=35)controller.abort();
+ }
+ tick();
+ const timer=setInterval(tick,1000);
  try{
   const data=new FormData();
   data.append('file',selfie,'selfie.jpg');
@@ -525,7 +752,7 @@ async function search(){
   const {photos}=await response.json();
   if(!photos.length){
    reset();
-   message.textContent='No match this time. Try a different selfie facing the camera in good light.';
+   noMatch.showModal();
    return;
   }
   clearPreview();
@@ -536,12 +763,15 @@ async function search(){
   title.focus();
   showPhotos(photos.map(path=>api+path));
  }catch{
-  message.textContent='Couldn’t finish the search. Check your connection and try again, or ask the host if sharing is active.';
+  message.textContent=cancelled?'Search cancelled. Your selfie is ready to try again.':
+   controller.signal.aborted?'Search timed out. Tap Find my photos to retry.':
+   'Search failed. Try again or ask the host to check sharing.';
  }finally{
   $('searching').hidden=true;
 
   $('welcome').hidden=!$('results').hidden;
-  clearTimeout(timer);
+  clearInterval(timer);
+  cancel.onclick=null;
   busy(false,selfie?'Find my photos':'Upload image');
  }
 }
